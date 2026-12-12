@@ -6,6 +6,8 @@
   const defaultInk = "#d8c7ff";
   const defaultPaper = "#101016";
   const sampleCanvas = document.createElement("canvas");
+  const colorCanvas = document.createElement("canvas");
+  const colorContext = colorCanvas.getContext("2d");
   const sampleContext = sampleCanvas.getContext("2d", { willReadFrequently: true, alpha: false });
 
   function numeric(value, fallback, min, max) {
@@ -29,7 +31,8 @@
     sampleContext.fillRect(0, 0, columns, rows);
     sampleContext.imageSmoothingQuality = "high";
     sampleContext.drawImage(source, 0, 0, columns, rows);
-    const pixels = sampleContext.getImageData(0, 0, columns, rows).data;
+    const samples = sampleContext.getImageData(0, 0, columns, rows);
+    const pixels = samples.data;
 
     const brightness = numeric(options.brightness, 100, 0, 400) / 100;
     const contrast = numeric(options.contrast, 100, 0, 400) / 100;
@@ -49,7 +52,7 @@
       }
       lines.push(line);
     }
-    return { lines, columns, rows };
+    return { lines, columns, rows, colors: options.sourceColors ? samples : null };
   }
 
   function draw(canvas, frame, { color = defaultInk, background = defaultPaper } = {}) {
@@ -59,8 +62,7 @@
     ctx.save();
     try {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.fillStyle = background;
-      ctx.fillRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
       // Fix the text grid independently of platform-specific font metrics.
       ctx.font = '64px "Courier New", Courier, monospace';
       const glyph = ctx.measureText("M");
@@ -73,6 +75,19 @@
       ctx.textBaseline = "middle";
       ctx.fillStyle = color;
       frame.lines.forEach((line, row) => ctx.fillText(line, 0, (row + 0.5) * rowHeight));
+      if (frame.colors) {
+        if (colorCanvas.width !== frame.columns) colorCanvas.width = frame.columns;
+        if (colorCanvas.height !== frame.rows) colorCanvas.height = frame.rows;
+        colorContext.putImageData(frame.colors, 0, 0);
+        // Apply the sampled colors through the glyphs' alpha mask in one pass.
+        ctx.globalCompositeOperation = "source-in";
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(colorCanvas, 0, 0, gridWidth, gridHeight);
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalCompositeOperation = "destination-over";
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, width, height);
     } finally {
       ctx.restore();
     }

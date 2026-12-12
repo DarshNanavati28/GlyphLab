@@ -10,7 +10,7 @@ Turn a photo into a page of characters, or watch a video play entirely in ASCII.
 
 Choose **Saturn** to explore the controls, or drop your own image or video onto the studio. Move **Resolution** to the left and watch the rings break into individual characters. Move it back to bring out finer details. Switch between **ASCII** and **Original** to compare the two views.
 
-- **Shape the image.** Choose a character set, adjust contrast, invert the tones, or change the ink color.
+- **Shape the image.** Choose a character set, adjust contrast, or invert the tones. Under **Ink color**, choose the multicolor **Source colors** swatch to preserve the original colors in the preview, PNG, and video exports. Copy and plain text exports contain characters only.
 - **Explore a clip.** Watch the ASCII preview play, pause on a frame, or scrub to a different moment.
 - **Keep your artwork.** Copy the characters, save a plain text file, or export a PNG with your chosen colors. On supported browsers, you can also record the full clip as a silent ASCII video in real time.
 

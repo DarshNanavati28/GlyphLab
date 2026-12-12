@@ -34,10 +34,10 @@
   const workspace = preview.parentElement;
 
   function settings() {
-    return { columns: Number($("resolution").value), contrast: Number($("contrast").value),
+    return { sourceColors: ink === "Source", columns: Number($("resolution").value), contrast: Number($("contrast").value),
       brightness: 100, invert: $("invert").checked, ramp: ramps[$("charset").value] };
   }
-  function palette() { return { color: colors[ink], background: paper }; }
+  function palette() { return { color: colors[ink] || "#ffffff", background: paper }; }
   function announce(message) {
     const toast = $("toast");
     toast.textContent = message;
@@ -292,14 +292,16 @@
     for (const button of $("swatches").children) button.setAttribute("aria-pressed", String(ink === button.dataset.color));
     fillRange($("resolution")); fillRange($("contrast")); redraw();
   }
-  for (const [name, color] of Object.entries(colors)) {
+  const swatchColors = { Source: "conic-gradient(#fc9398, #fae19b, #99e4c1, #91baff, #c29bea, #fc9398)", ...colors };
+  for (const [name, color] of Object.entries(swatchColors)) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "swatch";
     button.dataset.color = name;
     button.style.setProperty("--swatch", color);
-    button.setAttribute("aria-label", name + " ink");
-    button.title = name;
+    const label = name === "Source" ? "Source colors" : name + " ink";
+    button.setAttribute("aria-label", label);
+    button.title = label;
     button.innerHTML = icon("check");
     button.onclick = () => { ink = name; updateControls(); };
     $("swatches").append(button);
