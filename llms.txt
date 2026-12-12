@@ -1,0 +1,15 @@
+---
+layout: none
+---
+# ASCII Studio
+
+> ASCII Studio is a browser-based tool that turns an image or video into ASCII art on the visitor's device.
+
+Dropping a file into the studio starts conversion as soon as the browser decodes it. Each character represents the brightness of a region in the source frame. Visitors can adjust the character set, resolution, contrast, and ink color. The Source colors option applies the original media's colors to the characters.
+
+The studio can copy a frame as plain text or export it as a text file or PNG. Browsers with recording support can also export a full, silent ASCII video in real time. PNG and video exports preserve the selected colors. Animated GIFs produce a single frame, and video playback depends on the browser's codec support.
+
+## Project
+
+- [Open ASCII Studio]({{ '/' | absolute_url }}): Convert media, try built-in samples, or compare ASCII output with the original.
+- [Project README]({{ site.github.repository_url }}/blob/HEAD/README.md): Illustrated introduction, controls, supported media, and export options.
